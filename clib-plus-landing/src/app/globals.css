@@ -18,13 +18,28 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Remove default focus outline and replace with accessible one */
 :focus-visible {
   outline: 2px solid #63b3ed;
   outline-offset: 2px;
 }
 
-/* Reduce motion for users who prefer it */
+/* Pulsing live-status dot */
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.7); }
+  50%       { opacity: 0.7; box-shadow: 0 0 0 6px rgba(72, 187, 120, 0); }
+}
+
+.pulse-dot {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Gradient text shimmer */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Reduce motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
