@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { FaCheckCircle } from "react-icons/fa";
+import type { Metadata } from "next";
 
 // app/installation/page.tsx
 
@@ -12,9 +13,9 @@ import {
   VStack,
   HStack,
   Card,
-  Code,
   Badge,
 } from "@chakra-ui/react";
+import CodeBlock from "@/components/ui/CodeBlock";
 
 const MotionBox = motion.create(Box);
 const MotionCard = motion.create(Card.Root);
@@ -70,17 +71,10 @@ export default function InstallationPage() {
                   viewport={{ once: true }}
                   transition={{ delay: 0.2, duration: 0.5 }}
                 >
-                  <Card.Root bg="gray.900" borderWidth="1px" borderColor="blue.500">
-                    <Card.Body p={6}>
-                      <Code
-                        display="block"
-                        whiteSpace="pre-wrap"
-                        bg="transparent"
-                        color="gray.100"
-                        fontFamily="mono"
-                        fontSize="md"
-                      >
-                        {`# Install dependencies
+                  <CodeBlock
+                    language="bash"
+                    filename="install.sh"
+                    code={`# Install dependencies
 sudo apt install git make
 
 # Clone the repository
@@ -94,9 +88,7 @@ make
 
 # (Optional) Build with TCC for testing
 make tcc`}
-                      </Code>
-                    </Card.Body>
-                  </Card.Root>
+                  />
                 </MotionBox>
               </Box>
 

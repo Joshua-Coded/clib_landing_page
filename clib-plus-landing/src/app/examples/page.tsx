@@ -12,9 +12,9 @@ import {
   VStack,
   HStack,
   Card,
-  Code,
   SimpleGrid,
 } from "@chakra-ui/react";
+import CodeBlock from "@/components/ui/CodeBlock";
 
 const MotionBox = motion.create(Box);
 const MotionCard = motion.create(Card.Root);
@@ -59,22 +59,16 @@ export default function ExamplesPage() {
                     Hello World Example
                   </Heading>
                 </HStack>
-                <Code
-                  display="block"
-                  whiteSpace="pre-wrap"
-                  p={6}
-                  borderRadius="md"
-                  bg="gray.900"
-                  color="gray.100"
-                  fontFamily="mono"
-                >
-                  {`#include <clibp.h>
+                <CodeBlock
+                  language="c"
+                  filename="main.c"
+                  code={`#include <clibp.h>
 
 int entry() {
     println("Hello World");
     return 0;
 }`}
-                </Code>
+                />
                 <Text fontSize="sm" color="gray.300">
                   Simple entry point with built-in println function
                 </Text>
@@ -101,16 +95,10 @@ int entry() {
                     Compile Your Code
                   </Heading>
                 </HStack>
-                <Code
-                  display="block"
-                  whiteSpace="pre-wrap"
-                  p={6}
-                  borderRadius="md"
-                  bg="gray.900"
-                  color="gray.100"
-                  fontFamily="mono"
-                >
-                  {`# Basic compilation
+                <CodeBlock
+                  language="bash"
+                  filename="compile.sh"
+                  code={`# Basic compilation
 ./gcc_clibp main.c -o program
 
 # With optional flags
@@ -118,7 +106,7 @@ int entry() {
 
 # C-specific flags
 ./gcc_clibp main.c -o program --c`}
-                </Code>
+                />
                 <Text fontSize="sm" color="gray.300">
                   Use the custom gcc_clibp linker for compilation
                 </Text>
