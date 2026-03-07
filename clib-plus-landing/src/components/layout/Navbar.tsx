@@ -2,10 +2,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { FaBars, FaBolt, FaGithub, FaTimes } from "react-icons/fa";
-
-// components/layout/Navbar.tsx
-
-
 import {
   Box,
   Container,
@@ -25,134 +21,175 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: "Features", href: "features" },
-    { label: "Installation", href: "installation" },
-    { label: "Documentation", href: "documentation" },
-    { label: "Examples", href: "examples" },
+    { label: "Features", href: "/features" },
+    { label: "Installation", href: "/installation" },
+    { label: "Documentation", href: "/documentation" },
+    { label: "Examples", href: "/examples" },
   ];
 
   return (
     <MotionBox
       as="nav"
-      bg="rgba(0, 0, 0, 0.95)"
-      backdropFilter="blur(20px)"
-      borderBottom="1px"
-      borderColor="whiteAlpha.300"
       position="sticky"
       top={0}
       zIndex={100}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      style={{
+        background: "rgba(0,0,0,0.75)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+        borderBottom: "1px solid rgba(255,255,255,0.08)",
+      }}
     >
       <Container maxW="container.xl" py={4}>
         <Flex alignItems="center" justifyContent="space-between">
-          {/* Logo */}
-          <HStack gap={3}>
-            <MotionBox
-              as={FaBolt}
-              color="blue.400"
-              boxSize={{ base: "24px", md: "28px" }}
-              animate={{ rotate: [0, 10, -10, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            />
-            <Text fontSize={{ base: "xl", md: "2xl" }} fontWeight="bold" color="white">
-              clib+
-            </Text>
-            <Badge colorScheme="blue" ml={2} fontSize="sm">
-              v3.0
-            </Badge>
-          </HStack>
 
-          {/* Desktop Nav */}
+          {/* Logo */}
+          <Link href="/" _hover={{ textDecoration: "none" }}>
+            <HStack gap={3}>
+              <MotionBox
+                animate={{ rotate: [0, 12, -12, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <Box as={FaBolt} color="blue.400" style={{ width: 26, height: 26 }} />
+              </MotionBox>
+              <Text
+                fontSize={{ base: "xl", md: "2xl" }}
+                fontWeight="extrabold"
+                color="white"
+                letterSpacing="tight"
+              >
+                clib
+                <Text as="span" color="blue.400">+</Text>
+              </Text>
+              <Badge
+                bg="blue.900"
+                color="blue.300"
+                border="1px solid"
+                borderColor="blue.700"
+                fontSize="xs"
+                px={2}
+                py={0.5}
+                borderRadius="md"
+                fontFamily="mono"
+              >
+                v3.0
+              </Badge>
+            </HStack>
+          </Link>
+
+          {/* Desktop nav */}
           <HStack gap={8} display={{ base: "none", lg: "flex" }}>
             {navLinks.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                color="gray.200"
-                fontSize="md"
-                _hover={{ color: "blue.400" }}
-                transition="all 0.3s"
+                color="gray.300"
+                fontSize="sm"
+                fontWeight="medium"
+                letterSpacing="wide"
+                _hover={{ color: "white" }}
+                transition="color 0.2s"
               >
                 {item.label}
               </Link>
             ))}
+          </HStack>
 
+          {/* Desktop CTA */}
+          <HStack gap={3} display={{ base: "none", lg: "flex" }}>
             <Link
               href="https://github.com/clibplus/clibp_v3_0"
               target="_blank"
               rel="noopener noreferrer"
             >
               <Button
-                size="md"
-                variant="outline"
-                borderColor="blue.400"
-                color="white"
-                _hover={{ bg: "blue.500", borderColor: "blue.500" }}
+                size="sm"
+                variant="ghost"
+                color="gray.300"
+                _hover={{ color: "white", bg: "whiteAlpha.100" }}
+                px={4}
               >
                 <Box as={FaGithub} mr={2} />
                 GitHub
               </Button>
             </Link>
+            <Link href="/installation">
+              <Button
+                size="sm"
+                bg="blue.600"
+                color="white"
+                px={5}
+                rounded="lg"
+                _hover={{
+                  bg: "blue.500",
+                  boxShadow: "0 0 16px rgba(99,179,237,0.4)",
+                }}
+                transition="all 0.2s ease"
+              >
+                Get Started
+              </Button>
+            </Link>
           </HStack>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile menu button */}
           <IconButton
             display={{ base: "flex", lg: "none" }}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
             bg="transparent"
             color="white"
-            fontSize="24px"
-            _hover={{ bg: "whiteAlpha.200" }}
-            _active={{ bg: "whiteAlpha.300" }}
+            fontSize="20px"
+            _hover={{ bg: "whiteAlpha.100" }}
+            _active={{ bg: "whiteAlpha.200" }}
           >
             {mobileMenuOpen ? <FaTimes /> : <FaBars />}
           </IconButton>
         </Flex>
 
-        {/* Mobile Menu */}
+        {/* Mobile menu */}
         {mobileMenuOpen && (
           <MotionBox
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             display={{ base: "block", lg: "none" }}
             mt={4}
+            pb={2}
           >
-            <VStack gap={4} alignItems="stretch">
+            <VStack gap={3} alignItems="stretch">
               {navLinks.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
-                  color="gray.200"
+                  color="gray.300"
                   fontSize="md"
-                  _hover={{ color: "blue.400" }}
+                  fontWeight="medium"
+                  _hover={{ color: "white" }}
                   onClick={() => setMobileMenuOpen(false)}
-                  p={2}
+                  px={2}
+                  py={1}
                 >
                   {item.label}
                 </Link>
               ))}
-
               <Link
                 href="https://github.com/clibplus/clibp_v3_0"
                 target="_blank"
                 rel="noopener noreferrer"
-                w="full"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                <Button
-                  size="md"
-                  bg="blue.500"
-                  color="white"
-                  _hover={{ bg: "blue.600" }}
-                  w="full"
-                >
+                <Button variant="ghost" color="gray.300" w="full" justifyContent="start" px={2}>
                   <Box as={FaGithub} mr={2} />
                   GitHub
+                </Button>
+              </Link>
+              <Link href="/installation" onClick={() => setMobileMenuOpen(false)}>
+                <Button bg="blue.600" color="white" w="full" _hover={{ bg: "blue.500" }}>
+                  Get Started
                 </Button>
               </Link>
             </VStack>
