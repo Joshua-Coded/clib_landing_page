@@ -11,12 +11,42 @@ const MotionCard = motion.create(Card.Root); // assuming you use Card from @chak
 
 export default function Features() {
   const features = [
-    { icon: FaBolt,    title: "Lightning Fast",   color: "yellow.400", desc: "..." },
-    { icon: FaCogs,    title: "Minimal Dependencies", color: "blue.400", desc: "..." },
-    { icon: FaMicrochip, title: "Multi-Architecture", color: "purple.400", desc: "..." },
-    { icon: FaCode,    title: "Simple API",       color: "green.400", desc: "..." },
-    { icon: FaRocket,  title: "Custom Loader",    color: "red.400", desc: "..." },
-    { icon: FaBook,    title: "Well Documented",  color: "cyan.400", desc: "..." },
+    {
+      icon: FaBolt,
+      title: "Lightning Fast",
+      color: "yellow.400",
+      desc: "Hand-crafted runtime that skips glibc overhead entirely. Binaries start faster, use less memory, and run leaner than anything built against the standard library.",
+    },
+    {
+      icon: FaCogs,
+      title: "Minimal Dependencies",
+      color: "blue.400",
+      desc: "Ship without dragging in megabytes of libc. clib+ provides only the primitives you actually use — nothing more, nothing hidden.",
+    },
+    {
+      icon: FaMicrochip,
+      title: "Multi-Architecture",
+      color: "purple.400",
+      desc: "First-class support for x86_64, ARM64, RISC-V, and more. One library, one workflow for all your target platforms.",
+    },
+    {
+      icon: FaCode,
+      title: "Simple API",
+      color: "green.400",
+      desc: "Familiar C idioms and a clean header interface. No steep learning curve — include clibp.h and start building immediately.",
+    },
+    {
+      icon: FaRocket,
+      title: "Custom Loader",
+      color: "red.400",
+      desc: "Built-in ELF loader replaces the system dynamic linker, giving you full control over startup sequences, symbol resolution, and binary size.",
+    },
+    {
+      icon: FaBook,
+      title: "Well Documented",
+      color: "cyan.400",
+      desc: "Comprehensive installation guides, real code examples, and an actively maintained roadmap so you always know the current state and what is coming next.",
+    },
   ];
 
   return (
