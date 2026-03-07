@@ -28,17 +28,17 @@ export default function Footer() {
             <Text fontWeight="bold" fontSize="sm" color="gray.300">
               Documentation
             </Text>
-            <Link href="#" color="gray.400" fontSize="sm" _hover={{ color: "white" }}>
+            <Link href="/installation" color="gray.400" fontSize="sm" _hover={{ color: "white" }}>
               Getting Started
             </Link>
-            <Link href="#" color="gray.400" fontSize="sm" _hover={{ color: "white" }}>
+            <Link href="/documentation" color="gray.400" fontSize="sm" _hover={{ color: "white" }}>
               API Reference
             </Link>
-            <Link href="#" color="gray.400" fontSize="sm" _hover={{ color: "white" }}>
+            <Link href="/examples" color="gray.400" fontSize="sm" _hover={{ color: "white" }}>
               Examples
             </Link>
-            <Link href="#" color="gray.400" fontSize="sm" _hover={{ color: "white" }}>
-              FAQ
+            <Link href="/features" color="gray.400" fontSize="sm" _hover={{ color: "white" }}>
+              Features
             </Link>
           </VStack>
 
@@ -49,20 +49,43 @@ export default function Footer() {
             </Text>
             <Link
               href="https://github.com/clibplus/clibp_v3_0"
+              target="_blank"
+              rel="noopener noreferrer"
               color="gray.400"
               fontSize="sm"
               _hover={{ color: "white" }}
             >
               GitHub
             </Link>
-            <Link href="#" color="gray.400" fontSize="sm" _hover={{ color: "white" }}>
+            <Link
+              href="https://github.com/clibplus/clibp_v3_0/discussions"
+              target="_blank"
+              rel="noopener noreferrer"
+              color="gray.400"
+              fontSize="sm"
+              _hover={{ color: "white" }}
+            >
               Discussions
             </Link>
-            <Link href="#" color="gray.400" fontSize="sm" _hover={{ color: "white" }}>
+            <Link
+              href="https://github.com/clibplus/clibp_v3_0/blob/main/CONTRIBUTING.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              color="gray.400"
+              fontSize="sm"
+              _hover={{ color: "white" }}
+            >
               Contributing
             </Link>
-            <Link href="#" color="gray.400" fontSize="sm" _hover={{ color: "white" }}>
-              License
+            <Link
+              href="https://github.com/clibplus/clibp_v3_0/blob/main/LICENSE"
+              target="_blank"
+              rel="noopener noreferrer"
+              color="gray.400"
+              fontSize="sm"
+              _hover={{ color: "white" }}
+            >
+              License (MIT)
             </Link>
           </VStack>
         </SimpleGrid>
